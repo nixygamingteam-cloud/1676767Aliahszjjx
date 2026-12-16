@@ -1,0 +1,57 @@
+/* Workout area: player (reel), Start bar fallback, progress page. No blur anywhere. */
+
+/* ---------- Player ---------- */
+.reel .reel-info { left: 18px; right: 84px; bottom: calc(26px + env(safe-area-inset-bottom)); }
+.pl-top { position: absolute; z-index: 3; top: calc(14px + env(safe-area-inset-top)); left: 14px; right: 14px; height: 44px; display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; }
+.pl-pill { justify-self: center; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .12em; color: #fff; white-space: nowrap;
+  background: linear-gradient(150deg, rgba(255,255,255,.26), rgba(255,255,255,.06) 55%, rgba(255,255,255,.14)), rgba(20,18,43,.42);
+  border: 1px solid rgba(255,255,255,.34); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(255,255,255,.1); }
+.pl-count-pill { justify-self: end; letter-spacing: .04em; gap: 2px; min-width: 64px; }
+.pl-count { position: absolute; z-index: 2; left: 20px; top: calc(74px + env(safe-area-inset-top)); font-family: var(--font-head); font-weight: 800; font-size: 76px; line-height: 1; color: #fff; text-shadow: none; transition: color 250ms; pointer-events: none; }
+.pl-count.warn { color: var(--amber, #ffb23f); }
+.pl-rail { position: absolute; z-index: 3; right: 12px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.pl-item { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 52px; }
+.pl-item > span { font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.9); line-height: 1; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.pl-btn { position: relative; width: 44px; height: 44px; flex: none; padding: 0; border-radius: 50%; display: grid; place-items: center; color: #fff; cursor: pointer; font: inherit;
+  background: radial-gradient(120% 90% at 30% 10%, rgba(255,255,255,.4), rgba(255,255,255,0) 55%), linear-gradient(150deg, rgba(255,255,255,.2), rgba(255,255,255,.04)), rgba(20,18,43,.45);
+  border: 1px solid rgba(255,255,255,.36); box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.12), 0 6px 14px rgba(0,0,0,.28);
+  transition: transform 160ms var(--spring, ease), background 200ms; }
+.pl-btn:active { transform: scale(.92); }
+.pl-btn[data-on='1'], .pl-btn[aria-pressed='true'] { background: radial-gradient(120% 90% at 30% 10%, rgba(255,255,255,.5), rgba(255,255,255,0) 55%), linear-gradient(150deg, rgba(123,108,255,.75), rgba(123,108,255,.35)); border-color: rgba(255,255,255,.6); }
+.pl-btn svg { width: 20px; height: 20px; }
+.pl-total { font-weight: 800; font-size: 14px; letter-spacing: 0; cursor: default; overflow: hidden; }
+.pl-stop { width: 14px; height: 14px; border-radius: 3px; background: #fff; display: block; }
+@media (max-height: 560px) { .pl-rail { gap: 6px; } .pl-count { font-size: 56px; } }
+
+/* ---------- Start bar fallback (foundation owns the real one) ---------- */
+@supports (display: block) {
+  .startbar { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); width: min(calc(100% - 24px), 398px); }
+}
+.btn.lgstart { height: 52px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 26px; font-size: 16px; font-weight: 700; color: #fff; cursor: pointer;
+  background: radial-gradient(120% 120% at 25% 0%, rgba(255,255,255,.45), rgba(255,255,255,0) 50%), linear-gradient(150deg, rgba(123,108,255,.95), rgba(91,77,224,.85));
+  border: 1px solid rgba(255,255,255,.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.15), 0 10px 26px rgba(91,77,224,.4); }
+.btn.lgstart svg { width: 18px; height: 18px; }
+
+/* ---------- Progress ---------- */
+.pgx { gap: 10px !important; }
+.pgx-sec { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 2px 0; }
+.pgx-sec h3 { margin: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.pgx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pgx-stat { padding: 10px 8px; border-radius: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.pgx-stat b { font-size: 22px; line-height: 1.1; }
+.pgx-stat span { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.pgx-card { padding: 12px 14px; border-radius: 20px; display: flex; flex-direction: column; gap: 8px; }
+.pgx-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 0; }
+.pgx-rows div { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pgx-rows dt { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.pgx-rows dd { margin: 0; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.pgx-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.pgx-day { height: 40px; padding: 0; border-radius: 14px; font-size: 12px; font-weight: 700; display: grid; place-items: center; cursor: pointer; color: var(--fg); border: 1px solid var(--glass-border, rgba(255,255,255,.2)); background: linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,.03)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+.pgx-day[aria-pressed='true'] { color: #fff; background: linear-gradient(150deg, rgba(123,108,255,.95), rgba(91,77,224,.8)); border-color: rgba(255,255,255,.45); }
+.pgx-day.today { outline: 1.5px solid var(--amber, #ffb23f); outline-offset: 1px; }
+
+/* Quick workout cards: the Start pill is liquid glass, text only */
+button.quick .mini-go { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; min-width: 96px; padding: 0 16px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--fg);
+  background: radial-gradient(120% 120% at 25% 0%, rgba(255,255,255,.4), rgba(255,255,255,0) 55%), linear-gradient(150deg, rgba(123,108,255,.35), rgba(123,108,255,.12));
+  border: 1px solid rgba(255,255,255,.4); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(255,255,255,.1); }
+button.quick .mini-go svg { width: 14px; height: 14px; }
